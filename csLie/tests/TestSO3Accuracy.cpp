@@ -4,6 +4,7 @@
 #include "reference/data/SO3.hpp"
 
 #include <cmath>
+#include <csCore/math/Angles.hpp>
 #include <csCore/testUtils/AssertCatch2.hpp>
 #include <csLie/Constants.hpp>
 #include <csLie/SO3_impl.hpp>
@@ -85,7 +86,7 @@ template <class S> double so3LogError(SO3Tangent<S> const &got, double const (&e
   double const g[3] = {static_cast<double>(got(0)), static_cast<double>(got(1)), static_cast<double>(got(2))};
   double const n = norm3(exact[0], exact[1], exact[2]);
   double err = norm3(g[0] - exact[0], g[1] - exact[1], g[2] - exact[2]) / (n > 0 ? n : 1.0);
-  constexpr double pi = Constants<double>::pi;
+  constexpr double pi = csCore::math::pi_v<double>;
   if (n > pi - 0.1) {
     double const f = 1.0 - 2.0 * pi / n;
     err = std::min(err, norm3(g[0] - f * exact[0], g[1] - f * exact[1], g[2] - f * exact[2]) / n);
@@ -109,7 +110,7 @@ template <class S> double matrixError(Eigen::Matrix<S, 3, 3> const &got, double 
 /// moves J^-1 by theta / |2 pi - theta| epsilon, relative
 double so3LeftJacobianInverseConditioning(double const (&omega)[3]) {
   double const theta = norm3(omega[0], omega[1], omega[2]);
-  return std::max(1.0, theta / std::abs(2.0 * Constants<double>::pi - theta));
+  return std::max(1.0, theta / std::abs(2.0 * csCore::math::pi_v<double> - theta));
 }
 
 /// checks fn (so3Exp, so3LeftJacobian, so3LeftJacobianInverse) on every case: the error, divided by the condition

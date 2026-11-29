@@ -21,7 +21,7 @@ cs_add_library(csLie INTERFACE)
 cs_add_library(csLie::csLie ALIAS csLie)
 
 cs_find_package(csLie PUBLIC Eigen3 REQUIRED CONFIG)
-cs_find_package(csLie PUBLIC csCore COMPONENTS core eigenUtils REQUIRED CONFIG)
+cs_find_package(csLie PUBLIC csCore COMPONENTS core eigenUtils math REQUIRED CONFIG)
 
 cs_target_sources(
   csLie
@@ -45,7 +45,7 @@ cs_target_sources(
 
 cs_target_link_libraries(
   csLie
-  INTERFACE Eigen3::Eigen csCore::core csCore::eigenUtils csLie::csLieAssert csLie::cscmake_base_include
+  INTERFACE Eigen3::Eigen csCore::core csCore::eigenUtils csCore::math csLie::csLieAssert csLie::cscmake_base_include
 )
 
 add_subdirectory(tests)

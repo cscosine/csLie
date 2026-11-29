@@ -37,7 +37,7 @@ TEMPLATE_TEST_CASE("SO2 test - base", "[SO2]", float32_t, float64_t) {
                Catch::Matchers::WithinAbs(static_cast<double>(csCore::math::degToRad(S(90.0))), PRECISION));
 
   // randomized tests
-  Eigen::VectorX<S> randoms = Eigen::VectorX<S>::Random(100) * 4 * Constants<S>::pi;
+  Eigen::VectorX<S> randoms = Eigen::VectorX<S>::Random(100) * 4 * csCore::math::pi_v<S>;
   for (Eigen::Index i = 0; i < randoms.size(); i++) {
     REQUIRE(csCore::eigenUtils::isValidRotationMatrix2D(so2Exp(randoms(i))));
     // log(exp(d)) = d

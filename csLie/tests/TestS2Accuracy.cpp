@@ -4,6 +4,7 @@
 #include "reference/data/S2.hpp"
 
 #include <cmath>
+#include <csCore/math/Angles.hpp>
 #include <csCore/testUtils/AssertCatch2.hpp>
 #include <csLie/Constants.hpp>
 #include <csLie/S2_impl.hpp>
@@ -121,7 +122,7 @@ TEMPLATE_TEST_CASE("S2 oplus inverse accuracy", "[S2][accuracy]", float32_t, flo
     CHECK(roundTrip <= s2RoundTripTolerance);
     if (antipodal) {
       // the documented direction, b1
-      CHECK(std::fpclassify(delta(0) - Constants<S>::pi) == FP_ZERO);
+      CHECK(std::fpclassify(delta(0) - csCore::math::pi_v<S>) == FP_ZERO);
       CHECK(std::fpclassify(delta(1)) == FP_ZERO);
     } else if (theta > 0) {
       CHECK(err <= s2OplusInverseTolerance);

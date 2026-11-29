@@ -1,6 +1,7 @@
 #pragma once
 
 #include <csCore/eigenUtils/MatrixShape_impl.hpp>
+#include <csCore/math/Angles.hpp>
 #include <csLie/Constants.hpp>
 #include <csLie/S2.hpp>
 #include <csLie/csLieAssert.hpp>
@@ -85,7 +86,7 @@ S2Tangent<typename Derived1::Scalar> s2OplusInverse(Eigen::MatrixBase<Derived1> 
   S const sinTheta = hypot(t1, t2);
   if (!(sinTheta > S(0))) {
     // w = v, or w = -v: every direction is at the angle pi, the one of b1 (the cut locus: the direction jumps near it)
-    return c > S(0) ? S2Tangent<S>::Zero() : S2Tangent<S>(Constants<S>::pi, S(0));
+    return c > S(0) ? S2Tangent<S>::Zero() : S2Tangent<S>(csCore::math::pi_v<S>, S(0));
   }
   S const k = atan2(sinTheta, c) / sinTheta;
   return S2Tangent<S>(k * t1, k * t2);

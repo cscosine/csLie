@@ -22,6 +22,7 @@ digits at small angles (e.g. `so3J` and `se3Exp` up to 2e7 epsilon in double at 
   | `normalize3dVectorWithJacobians`, `UnitVector3dWithJacobians` (`vo`, `d_vo_d_v`) | `normalizeWithJacobian`, `NormalizedWithJacobian` (`unit`, `jacobian`) |
   | types `SO2Alg`, `SE2Alg`, `SO3Alg`, `SE3Alg`, `S2Alg` (and `d` / `f`) | `SO2Tangent`, `SE2Tangent`, `SO3Tangent`, `SE3Tangent`, `S2Tangent` |
   | type `SE3Adj` | `SE3Adjoint` |
+  | `Constants<S>::pi` | `csCore::math::pi_v<S>` (csCore 0.1.2; csLie links `csCore::math`) |
   | types `SO3J`, `SO3Jinv`, `s2oplusJac` | removed: `Eigen::Matrix3<S>`, `Eigen::Matrix<S, 3, 2>` |
 
 - **Changed, breaking: behaviour.**

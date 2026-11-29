@@ -71,8 +71,8 @@ TEMPLATE_TEST_CASE("SE2 test - from/to xyYaw", "[SE2]", float32_t, float64_t) {
   // the yaw comes back in (-pi, pi]
   S const yaw = S(4);
   Eigen::Vector3<S> const back = se2ToXyYaw(xyYawToSe2(x, y, yaw));
-  REQUIRE(back(2) <= Constants<S>::pi);
-  REQUIRE(back(2) > -Constants<S>::pi);
+  REQUIRE(back(2) <= csCore::math::pi_v<S>);
+  REQUIRE(back(2) > -csCore::math::pi_v<S>);
   REQUIRE((xyYawToSe2(back).matrix() - xyYawToSe2(x, y, yaw).matrix()).isZero());
 
   // not the se2 exp: equal only at yaw = 0
@@ -97,7 +97,7 @@ TEMPLATE_TEST_CASE("SE2 test - log", "[SE2]", float32_t, float64_t) {
   // beyond pi the log is the equivalent angle in (-pi, pi], same rotation and translation
   SE2Tangent<S> const xi(S(1), S(2), S(4));
   SE2Tangent<S> const logT = se2Log(se2Exp(xi));
-  REQUIRE(logT(2) <= Constants<S>::pi);
+  REQUIRE(logT(2) <= csCore::math::pi_v<S>);
   REQUIRE((se2Exp(logT).matrix() - se2Exp(xi).matrix()).isZero());
 }
 

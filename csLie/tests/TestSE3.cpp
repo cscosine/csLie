@@ -25,7 +25,7 @@ TEMPLATE_TEST_CASE("SE3 test - base", "[SE3]", float32_t, float64_t) {
 
   // randomized tests
   for (size_t i = 0; i < 100; i++) {
-    SE3Tangent<S> const randV = SE3Tangent<S>::Random() * 4 * Constants<S>::pi;
+    SE3Tangent<S> const randV = SE3Tangent<S>::Random() * 4 * csCore::math::pi_v<S>;
 
     SE3<S> const T = se3Exp(randV);
     REQUIRE(csCore::eigenUtils::isValidIsometryMatrix3D(T));
