@@ -15,8 +15,8 @@ cs_add_compile_profile_rule(PROFILE csLie_paranoid CONFIGS Paranoid PROFILES csc
 cs_initialize_project(
   NAMESPACE csLie
   CXX_STANDARD 17
-  # strict warnings (warnings as errors); the tests lower it (csLie/tests/CMakeLists.txt)
-  DEFAULT_COMPILE_PROFILES cscmake_default cscmake_strict_warnings
+  # strict checks (every warning an error); the tests lower them (csLie/tests/CMakeLists.txt)
+  DEFAULT_COMPILE_PROFILES cscmake_checks_strict
   # the default configurations supported by this project
   DEFAULT_CONFIG Debug Release
   DEFAULT_CONFIG_MAPPED RelWithDebInfo

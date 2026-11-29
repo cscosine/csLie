@@ -1,14 +1,14 @@
 project(csLieTest LANGUAGES CXX)
 
-# the tests: every warning (cscmake_warnings), not as errors; the library code is checked under strict warnings by
+# the tests: standard checks (the likely bugs as errors); the library code is checked under strict checks by
 # csLieInstantiationCheck below
-set(CSCMAKE_DEFAULT_COMPILE_PROFILES cscmake_default cscmake_warnings)
+set(CSCMAKE_DEFAULT_COMPILE_PROFILES cscmake_checks_standard)
 
-# every public function of csLie in float32_t and float64_t, under strict warnings (compiled, not run)
+# every public function of csLie in float32_t and float64_t, under strict checks (compiled, not run)
 cs_add_library(csLieInstantiationCheck OBJECT)
 cs_target_sources(csLieInstantiationCheck PRIVATE InstantiationCheck.cpp)
 cs_target_link_libraries(csLieInstantiationCheck PRIVATE csLie::csLie)
-cs_target_use_compile_profiles(csLieInstantiationCheck cscmake_strict_warnings)
+cs_target_use_compile_profiles(csLieInstantiationCheck cscmake_checks_strict)
 
 cs_add_executable(csLieTest)
 

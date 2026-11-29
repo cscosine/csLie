@@ -1,4 +1,4 @@
-// Compiles every public function of csLie in float32_t and float64_t under strict warnings (cscmake_strict_warnings,
+// Compiles every public function of csLie in float32_t and float64_t under strict checks (cscmake_checks_strict,
 // set on this target in CMakeLists.txt). csLie is header-only: a template body is compiled, and warned about, only
 // where it is instantiated, and the tests build at a lower warning level. Nothing here runs.
 // A new public function is added here.
