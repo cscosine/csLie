@@ -14,8 +14,8 @@ namespace csLie {
 namespace {
 
 /// the maximum errors accepted, in epsilon of the tested precision
-constexpr double se2ExpTolerance = 3.0;
-constexpr double se2LogTolerance = 3.0;
+constexpr double kSe2ExpTolerance = 3.0;
+constexpr double kSe2LogTolerance = 3.0;
 
 template <class S> auto const &se2ExpCases() {
   if constexpr (std::is_same_v<S, float32_t>) {
@@ -54,7 +54,7 @@ TEMPLATE_TEST_CASE("SE2 exp accuracy", "[SE2][accuracy]", float32_t, float64_t) 
     maxErr = std::max(maxErr, err);
     INFO(c.label << ": error " << err << " eps");
     CHECK(T.matrix().allFinite());
-    CHECK(err <= se2ExpTolerance);
+    CHECK(err <= kSe2ExpTolerance);
   }
   INFO("max error " << maxErr << " eps");
   SUCCEED();
@@ -76,7 +76,7 @@ TEMPLATE_TEST_CASE("SE2 log accuracy", "[SE2][accuracy]", float32_t, float64_t) 
     maxErr = std::max(maxErr, err);
     INFO(c.label << ": log = " << xi.transpose() << ", error " << err << " eps");
     CHECK(xi.allFinite());
-    CHECK(err <= se2LogTolerance);
+    CHECK(err <= kSe2LogTolerance);
   }
   INFO("max error " << maxErr << " eps");
   SUCCEED();

@@ -29,16 +29,16 @@ TEMPLATE_TEST_CASE("SE2 test - base", "[SE2]", float32_t, float64_t) {
   SE2<S> const exp90{se2Exp(SE2Tangent<S>(x, y, theta))};
   REQUIRE(csCore::eigenUtils::isValidIsometryMatrix2D(exp90));
 
-  SE2<S> exp90_gt{};
+  SE2<S> exp90Gt{};
 
-  S const sinTh_Th = S(1) / theta;
-  S const m1cosTh_Th = S(1) / theta;
-  S const tx = x * sinTh_Th - y * m1cosTh_Th;
-  S const ty = x * m1cosTh_Th + y * sinTh_Th;
+  S const sinThTh = S(1) / theta;
+  S const m1cosThTh = S(1) / theta;
+  S const tx = x * sinThTh - y * m1cosThTh;
+  S const ty = x * m1cosThTh + y * sinThTh;
 
-  exp90_gt.matrix() << 0, -1, tx, 1, 0, ty, 0, 0, 1;
+  exp90Gt.matrix() << 0, -1, tx, 1, 0, ty, 0, 0, 1;
 
-  REQUIRE((exp90.matrix() - exp90_gt.matrix()).isZero());
+  REQUIRE((exp90.matrix() - exp90Gt.matrix()).isZero());
 }
 
 TEMPLATE_TEST_CASE("SE2 test - from/to xyYaw", "[SE2]", float32_t, float64_t) {
@@ -48,25 +48,25 @@ TEMPLATE_TEST_CASE("SE2 test - from/to xyYaw", "[SE2]", float32_t, float64_t) {
   S const y = 20;
   S const theta = csCore::math::degToRad(S(90.0));
 
-  Eigen::Vector3<S> xyYaw_gt(x, y, theta);
+  Eigen::Vector3<S> xyYawGt(x, y, theta);
 
-  SE2<S> transf_gt = SE2<S>::Identity();
-  transf_gt.translation() << x, y;
-  transf_gt.linear() << 0, -1, 1, 0;
+  SE2<S> transfGt = SE2<S>::Identity();
+  transfGt.translation() << x, y;
+  transfGt.linear() << 0, -1, 1, 0;
 
-  SE2<S> transf = xyYawToSe2(xyYaw_gt);
+  SE2<S> transf = xyYawToSe2(xyYawGt);
 
-  Eigen::Vector3<S> xyYaw = se2ToXyYaw(transf_gt);
-  Eigen::Vector3<S> xyYaw_transf = se2ToXyYaw(transf_gt.matrix());
+  Eigen::Vector3<S> xyYaw = se2ToXyYaw(transfGt);
+  Eigen::Vector3<S> xyYawTransf = se2ToXyYaw(transfGt.matrix());
 
-  REQUIRE((transf_gt.matrix() - transf.matrix()).isZero());
+  REQUIRE((transfGt.matrix() - transf.matrix()).isZero());
 
-  REQUIRE((xyYaw_gt - xyYaw).isZero());
-  REQUIRE((xyYaw_gt - xyYaw_transf).isZero());
+  REQUIRE((xyYawGt - xyYaw).isZero());
+  REQUIRE((xyYawGt - xyYawTransf).isZero());
 
   // the overloads (x, y, yaw) and (xy, yaw) give the same
-  REQUIRE((xyYawToSe2(x, y, theta).matrix() - transf_gt.matrix()).isZero());
-  REQUIRE((xyYawToSe2(Eigen::Vector2<S>(x, y), theta).matrix() - transf_gt.matrix()).isZero());
+  REQUIRE((xyYawToSe2(x, y, theta).matrix() - transfGt.matrix()).isZero());
+  REQUIRE((xyYawToSe2(Eigen::Vector2<S>(x, y), theta).matrix() - transfGt.matrix()).isZero());
 
   // the yaw comes back in (-pi, pi]
   S const yaw = S(4);

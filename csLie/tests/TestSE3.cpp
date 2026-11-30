@@ -33,9 +33,9 @@ TEMPLATE_TEST_CASE("SE3 test - base", "[SE3]", float32_t, float64_t) {
     // log(exp(d)) = d
     SE3Tangent<S> const logV = se3Log(T);
 
-    SE3<S> const TlogV = se3Exp(logV);
-    REQUIRE(csCore::eigenUtils::isValidIsometryMatrix3D(TlogV));
-    REQUIRE((TlogV.matrix() - T.matrix()).isZero());
+    SE3<S> const tLogV = se3Exp(logV);
+    REQUIRE(csCore::eigenUtils::isValidIsometryMatrix3D(tLogV));
+    REQUIRE((tLogV.matrix() - T.matrix()).isZero());
 
     // exp(log(exp(d))) * exp(d)^T = I
     Eigen::Transform<S, 3, Eigen::Isometry> check{se3Exp(randV)};
@@ -61,8 +61,8 @@ TEMPLATE_TEST_CASE("SE3 test - adjoint", "[SE3]", float32_t, float64_t) {
     SE3<S> const TV = T * V;
     SE3<S> const expAdTVT = se3Exp(AdT * v) * T;
 
-    SE3<S> expected_eye = expAdTVT * Eigen::Transform<S, 3, Eigen::Isometry>(TV).inverse();
-    REQUIRE((expected_eye.matrix() - SE3<S>::Identity().matrix()).isZero());
+    SE3<S> expectedEye = expAdTVT * Eigen::Transform<S, 3, Eigen::Isometry>(TV).inverse();
+    REQUIRE((expectedEye.matrix() - SE3<S>::Identity().matrix()).isZero());
   }
 }
 

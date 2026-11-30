@@ -16,14 +16,14 @@ namespace csLie {
 namespace {
 
 /// the maximum errors accepted, in epsilon of the tested precision
-constexpr double s2ExpTolerance = 3.0;
-constexpr double s2FrameTolerance = 3.0;
-constexpr double s2OplusTolerance = 4.0;
+constexpr double kS2ExpTolerance = 3.0;
+constexpr double kS2FrameTolerance = 3.0;
+constexpr double kS2OplusTolerance = 4.0;
 // relative to |delta|, times the condition number of the direction of delta, max(1, theta / sin(theta)) (the cut
 // locus at pi)
-constexpr double s2OplusInverseTolerance = 4.0;
+constexpr double kS2OplusInverseTolerance = 4.0;
 // s2Oplus(v, s2OplusInverse(v, w)) against w
-constexpr double s2RoundTripTolerance = 6.0;
+constexpr double kS2RoundTripTolerance = 6.0;
 
 #define CSLIE_CASES(fn, name)                                                                                          \
   template <class S> auto const &fn() {                                                                                \
@@ -64,7 +64,7 @@ TEMPLATE_TEST_CASE("S2 exp accuracy", "[S2][accuracy]", float32_t, float64_t) {
     double const err = absError(v, c.v);
     maxErr = std::max(maxErr, err);
     INFO(c.label << ": error " << err << " eps");
-    CHECK(err <= s2ExpTolerance);
+    CHECK(err <= kS2ExpTolerance);
   }
   INFO("max error " << maxErr << " eps");
   SUCCEED();
@@ -79,7 +79,7 @@ TEMPLATE_TEST_CASE("S2 frame accuracy", "[S2][accuracy]", float32_t, float64_t) 
     maxErr = std::max(maxErr, err);
     INFO(c.label << ": error " << err << " eps");
     CHECK(R.allFinite());
-    CHECK(err <= s2FrameTolerance);
+    CHECK(err <= kS2FrameTolerance);
   }
   INFO("max error " << maxErr << " eps");
   SUCCEED();
@@ -93,7 +93,7 @@ TEMPLATE_TEST_CASE("S2 oplus accuracy", "[S2][accuracy]", float32_t, float64_t) 
     double const err = absError(w, c.w);
     maxErr = std::max(maxErr, err);
     INFO(c.label << ": error " << err << " eps");
-    CHECK(err <= s2OplusTolerance);
+    CHECK(err <= kS2OplusTolerance);
   }
   INFO("max error " << maxErr << " eps");
   SUCCEED();
@@ -119,13 +119,13 @@ TEMPLATE_TEST_CASE("S2 oplus inverse accuracy", "[S2][accuracy]", float32_t, flo
     maxRoundTrip = std::max(maxRoundTrip, roundTrip);
     INFO(c.label << ": delta " << delta.transpose() << ", error " << err << " eps, round trip " << roundTrip << " eps");
     CHECK(delta.allFinite());
-    CHECK(roundTrip <= s2RoundTripTolerance);
+    CHECK(roundTrip <= kS2RoundTripTolerance);
     if (antipodal) {
       // the documented direction, b1
       CHECK(std::fpclassify(delta(0) - csCore::math::pi_v<S>) == FP_ZERO);
       CHECK(std::fpclassify(delta(1)) == FP_ZERO);
     } else if (theta > 0) {
-      CHECK(err <= s2OplusInverseTolerance);
+      CHECK(err <= kS2OplusInverseTolerance);
     } else {
       CHECK(delta.isZero(0));
     }

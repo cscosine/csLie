@@ -15,9 +15,9 @@ namespace {
 
 /// the maximum errors accepted, in epsilon of the tested precision
 // the rotation entries; the translation relative to |rho| (|t| <= |rho|), to 1 when smaller
-constexpr double se3ExpTolerance = 4.0;
+constexpr double kSe3ExpTolerance = 4.0;
 // relative to |xi|, to 1 when smaller
-constexpr double se3LogTolerance = 4.0;
+constexpr double kSe3LogTolerance = 4.0;
 
 template <class S> auto const &se3ExpCases() {
   if constexpr (std::is_same_v<S, float32_t>) {
@@ -62,7 +62,7 @@ TEMPLATE_TEST_CASE("SE3 exp accuracy", "[SE3][accuracy]", float32_t, float64_t) 
     maxErr = std::max(maxErr, err);
     INFO(c.label << ": error " << err << " eps");
     CHECK(T.matrix().allFinite());
-    CHECK(err <= se3ExpTolerance);
+    CHECK(err <= kSe3ExpTolerance);
   }
   INFO("max error " << maxErr << " eps");
   SUCCEED();
@@ -83,7 +83,7 @@ TEMPLATE_TEST_CASE("SE3 log accuracy", "[SE3][accuracy]", float32_t, float64_t) 
     maxErr = std::max(maxErr, err);
     INFO(c.label << ": log = " << xi.transpose() << ", error " << err << " eps");
     CHECK(xi.allFinite());
-    CHECK(err <= se3LogTolerance);
+    CHECK(err <= kSe3LogTolerance);
   }
   INFO("max error " << maxErr << " eps");
   SUCCEED();

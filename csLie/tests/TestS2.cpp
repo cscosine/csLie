@@ -13,13 +13,13 @@ namespace csLie {
 TEMPLATE_TEST_CASE("S2 test - base", "[S2]", float32_t, float64_t) {
   using S = TestType;
   // a double: the Catch2 matchers take double
-  double const PRECISION = static_cast<double>(Constants<S>::dummy_precision);
+  double const precision = static_cast<double>(Constants<S>::dummy_precision);
 
   // create a unit vector v
   S2<S> const v{S2<S>::Random().normalized()};
 
   // verify that v is a unit vector (test self-sanity)
-  REQUIRE_THAT(v.norm(), Catch::Matchers::WithinAbs(1.0, PRECISION));
+  REQUIRE_THAT(v.norm(), Catch::Matchers::WithinAbs(1.0, precision));
 
   // create rotation matrix from v
   SO3<S> const Rv = s2Frame(v);
@@ -34,17 +34,17 @@ TEMPLATE_TEST_CASE("S2 test - base", "[S2]", float32_t, float64_t) {
   // create a unit vector vd as exp of delta
   S2<S> const vd = s2Exp(delta);
   // TODO(sc) check edge cases (taylor expansion for small numbers)
-  REQUIRE_THAT(vd.norm(), Catch::Matchers::WithinAbs(1.0, PRECISION));
+  REQUIRE_THAT(vd.norm(), Catch::Matchers::WithinAbs(1.0, precision));
 
   // compute oplus(v,delta) explicitely in voe
   S2<S> const voe{Rv * vd};
   // verify voe is a unit vector
-  REQUIRE_THAT(voe.norm(), Catch::Matchers::WithinAbs(1.0, PRECISION));
+  REQUIRE_THAT(voe.norm(), Catch::Matchers::WithinAbs(1.0, precision));
 
   // compute oplus(v,delta) with s2Oplus in vo
   S2<S> const vo{s2Oplus(v, delta)};
   // verify vo is a unit vector
-  REQUIRE_THAT(vo.norm(), Catch::Matchers::WithinAbs(1.0, PRECISION));
+  REQUIRE_THAT(vo.norm(), Catch::Matchers::WithinAbs(1.0, precision));
   // verify vo is equivalent to voe
   REQUIRE((vo - voe).isZero());
 
@@ -75,7 +75,7 @@ TEMPLATE_TEST_CASE("S2 test - plane fitting", "[S2]", float32_t, float64_t) {
 
   using S = TestType;
   // a double: the Catch2 matchers take double
-  double const PRECISION = static_cast<double>(Constants<S>::dummy_precision);
+  double const precision = static_cast<double>(Constants<S>::dummy_precision);
 
   // generate a random rotation matrix
   Eigen::Transform<S, 3, Eigen::Isometry> Rt{Eigen::Transform<S, 3, Eigen::Isometry>::Identity()};
@@ -102,7 +102,7 @@ TEMPLATE_TEST_CASE("S2 test - plane fitting", "[S2]", float32_t, float64_t) {
     // i.e., a vector from the center of the reference system to the point is
     // orthogonal to the plane normal
     S const ep = (pointCenter - points.col(i)).dot(normalGT);
-    REQUIRE_THAT(ep, Catch::Matchers::WithinAbs(0.0, PRECISION));
+    REQUIRE_THAT(ep, Catch::Matchers::WithinAbs(0.0, precision));
   }
 
   Eigen::Matrix<S, 3, Eigen::Dynamic> pointsNoised = points;
@@ -127,13 +127,13 @@ TEMPLATE_TEST_CASE("S2 test - plane fitting", "[S2]", float32_t, float64_t) {
   // where c is the center of the reference system
   // proof: pi dot c = 0, allow to compute d
   // the point plane error e is  e = p dot pi = [p 1] dot [n d] = p^t n + d =
-  // p^t n -c^t n = (p - c)^t * n the derivative d_e_d_delta evaluated in zero,
+  // p^t n -c^t n = (p - c)^t * n the derivative dEdDelta evaluated in zero,
   // computed on (p - c)^t * oplus(n, delta), is (p - c)^t *
   // s2OplusJacobianAtZero(n)
 
   // perform a standard Gauss Newton optimization loop
   S chi2 = 0;
-  S initial_chi2 = 0;
+  S initialChi2 = 0;
   for (int it = 0; it < 10; it++) {
     // initialize pseudo hessian H matrix and b vector to zero
     Eigen::Matrix2<S> H = Eigen::Matrix2<S>::Zero();
@@ -145,18 +145,18 @@ TEMPLATE_TEST_CASE("S2 test - plane fitting", "[S2]", float32_t, float64_t) {
       Eigen::Vector3<S> const pd = (pointsNoised.col(i) - pointCenter);
       S const e = pd.dot(estNormal);
       // and the jacobian
-      Eigen::Matrix<S, 1, 2> d_e_d_delta = pd.transpose() * s2OplusJacobianAtZero(estNormal);
+      Eigen::Matrix<S, 1, 2> dEdDelta = pd.transpose() * s2OplusJacobianAtZero(estNormal);
 
       // cumulate terms
       S const c2 = e * e;
-      H += d_e_d_delta.transpose() * d_e_d_delta;
-      b += d_e_d_delta.transpose() * e;
+      H += dEdDelta.transpose() * dEdDelta;
+      b += dEdDelta.transpose() * e;
       chi2 += c2;
     }
 
     // store initial chi2 for testing purposes
     if (it == 0) {
-      initial_chi2 = chi2;
+      initialChi2 = chi2;
     }
 
     // compute the solution
@@ -171,15 +171,15 @@ TEMPLATE_TEST_CASE("S2 test - plane fitting", "[S2]", float32_t, float64_t) {
   // final checks
   if (!pointsNoisedFlag) {
     // if no noise, expect to converge exactly at zero
-    REQUIRE_THAT(chi2, Catch::Matchers::WithinAbs(0.0, PRECISION));
+    REQUIRE_THAT(chi2, Catch::Matchers::WithinAbs(0.0, precision));
     REQUIRE((estNormal - normalGT).isZero());
     // if no noise, estimate of normal is exact, even when the start is
     // perturbed
     S const dotFinal = estNormal.dot(normalGT);
-    REQUIRE_THAT(dotFinal, Catch::Matchers::WithinAbs(1.0, PRECISION));
+    REQUIRE_THAT(dotFinal, Catch::Matchers::WithinAbs(1.0, precision));
   } else {
     // if noise we can just ask that the chi2 is decreasing
-    REQUIRE(chi2 < initial_chi2);
+    REQUIRE(chi2 < initialChi2);
   }
 
   if (perturbedInitialization && !pointsNoisedFlag) {

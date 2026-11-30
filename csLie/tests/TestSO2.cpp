@@ -22,19 +22,19 @@ TEMPLATE_TEST_CASE("SO2 test - base", "[SO2]", float32_t, float64_t) {
 
   // exp the 90deg (M_PI / 2), expect [0 -1; 1 0]
   SO2<S> const exp90{so2Exp<S>(csCore::math::degToRad(S(90.0)))};
-  SO2<S> exp90_gt{};
-  exp90_gt << 0, -1, 1, 0;
-  REQUIRE((exp90 - exp90_gt).isZero());
+  SO2<S> exp90Gt{};
+  exp90Gt << 0, -1, 1, 0;
+  REQUIRE((exp90 - exp90Gt).isZero());
 
   // a double: the Catch2 matchers take double
-  double const PRECISION = static_cast<double>(Constants<S>::dummy_precision);
+  double const precision = static_cast<double>(Constants<S>::dummy_precision);
 
   // log of identity is 0
-  REQUIRE_THAT(so2Log(rI), Catch::Matchers::WithinAbs(0.0, PRECISION));
+  REQUIRE_THAT(so2Log(rI), Catch::Matchers::WithinAbs(0.0, precision));
 
   // log of exp90 is 90
   REQUIRE_THAT(so2Log(exp90),
-               Catch::Matchers::WithinAbs(static_cast<double>(csCore::math::degToRad(S(90.0))), PRECISION));
+               Catch::Matchers::WithinAbs(static_cast<double>(csCore::math::degToRad(S(90.0))), precision));
 
   // randomized tests
   Eigen::VectorX<S> randoms = Eigen::VectorX<S>::Random(100) * 4 * csCore::math::pi_v<S>;
@@ -42,7 +42,7 @@ TEMPLATE_TEST_CASE("SO2 test - base", "[SO2]", float32_t, float64_t) {
     REQUIRE(csCore::eigenUtils::isValidRotationMatrix2D(so2Exp(randoms(i))));
     // log(exp(d)) = d
     REQUIRE_THAT(csCore::math::angleDistance(so2Log(so2Exp(randoms(i))), randoms(i)),
-                 Catch::Matchers::WithinAbs(0.0, PRECISION));
+                 Catch::Matchers::WithinAbs(0.0, precision));
 
     // exp(log(exp(d))) * exp(d)^T = I
     REQUIRE((so2Exp(so2Log(so2Exp(randoms(i)))) * so2Exp(randoms(i)).transpose() - SO2<S>::Identity()).isZero());

@@ -6,6 +6,7 @@
 #include <csLie/SE2_impl.hpp>
 #include <csLie/SE3_impl.hpp>
 #include <csLie/SO2_impl.hpp>
+#include <csLie/SO3.hpp>
 #include <csLie/SO3_impl.hpp>
 #include <csLie/Types.hpp>
 #include <csLie/Utils_impl.hpp>

@@ -47,7 +47,8 @@ Eigen::Matrix<typename Derived::Scalar, 3, 6> se3PointJacobianLeft(Eigen::Matrix
 
 /// @brief the jacobian of a transformed point under a right perturbation, d (T exp(eps) p) / d eps at eps = 0, eps =
 /// (rho, omega) in the body frame: R [I, -hat(p)]
-/// @tparam Derived1, Derived2 template to support generic matrix
+/// @tparam Derived1 template to support generic matrix (rot)
+/// @tparam Derived2 template to support generic matrix (point)
 /// @param rot the rotation of T
 /// @param point the 3x1 point, not transformed
 /// @throw if rot is not a 3x3 or point not a 3x1 matrix (DEBUG only)

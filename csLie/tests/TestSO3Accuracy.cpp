@@ -15,15 +15,15 @@ namespace csLie {
 namespace {
 
 /// the maximum errors accepted, in epsilon of the tested precision
-constexpr double so3LogTolerance = 3.0;
+constexpr double kSo3LogTolerance = 3.0;
 // the exp: R = I + A W + B W^2 sums terms up to 2 in magnitude (B theta^2 <= 2), each a few roundings
-constexpr double so3ExpTolerance = 4.0;
-constexpr double coeffTolerance = 3.0;
+constexpr double kSo3ExpTolerance = 4.0;
+constexpr double kCoeffTolerance = 3.0;
 // D = (B(x) - C(x)) / (4 A(x)) at x = theta / 2: beyond theta = 2 pi B(x) - C(x) cancels, by 2.5 at theta = 10
-constexpr double coeffDTolerance = 4.0;
+constexpr double kCoeffDTolerance = 4.0;
 // the jacobians, J = A I + B W + C omega omega^T and J^-1 = K I - W / 2 + D omega omega^T: relative to the largest
 // entry (J^-1 grows as 1 / (2 pi - theta) near 2 pi, where it is singular)
-constexpr double so3JTolerance = 4.0;
+constexpr double kSo3JTolerance = 4.0;
 
 template <class S> auto const &so3LogCases() {
   if constexpr (std::is_same_v<S, float32_t>) {
@@ -145,7 +145,7 @@ TEMPLATE_TEST_CASE("SO3 log accuracy", "[SO3][accuracy]", float32_t, float64_t) 
     maxErr = std::max(maxErr, err);
     INFO(c.label << ": log = " << w.transpose() << ", error " << err << " eps");
     CHECK(w.allFinite());
-    CHECK(err <= so3LogTolerance);
+    CHECK(err <= kSo3LogTolerance);
   }
   INFO("max error " << maxErr << " eps");
   SUCCEED();
@@ -156,21 +156,21 @@ TEMPLATE_TEST_CASE("SO3 exp accuracy", "[SO3][accuracy]", float32_t, float64_t) 
   // the entries are at most 1: the absolute error
   checkMatrixCases<S>(
       so3ExpCases<S>(), [](SO3Tangent<S> const &w) { return so3Exp(w); }, [](double const(&)[3]) { return 1.0; },
-      so3ExpTolerance);
+      kSo3ExpTolerance);
 }
 
 TEMPLATE_TEST_CASE("SO3 left jacobian accuracy", "[SO3][accuracy]", float32_t, float64_t) {
   using S = TestType;
   checkMatrixCases<S>(
       so3JlCases<S>(), [](SO3Tangent<S> const &w) { return so3LeftJacobian(w); },
-      [](double const(&)[3]) { return 1.0; }, so3JTolerance);
+      [](double const(&)[3]) { return 1.0; }, kSo3JTolerance);
 }
 
 TEMPLATE_TEST_CASE("SO3 inverse left jacobian accuracy", "[SO3][accuracy]", float32_t, float64_t) {
   using S = TestType;
   checkMatrixCases<S>(
       so3JlInvCases<S>(), [](SO3Tangent<S> const &w) { return so3LeftJacobianInverse(w); },
-      so3LeftJacobianInverseConditioning, so3JTolerance);
+      so3LeftJacobianInverseConditioning, kSo3JTolerance);
 }
 
 TEMPLATE_TEST_CASE("SO3 exp coefficients accuracy", "[SO3][accuracy]", float32_t, float64_t) {
@@ -180,8 +180,8 @@ TEMPLATE_TEST_CASE("SO3 exp coefficients accuracy", "[SO3][accuracy]", float32_t
     double const errA = relError(k.A, c.A);
     double const errB = relError(k.B, c.B);
     INFO(c.label << ": A error " << errA << " eps, B error " << errB << " eps");
-    CHECK(errA <= coeffTolerance);
-    CHECK(errB <= coeffTolerance);
+    CHECK(errA <= kCoeffTolerance);
+    CHECK(errB <= kCoeffTolerance);
   }
 }
 
@@ -196,11 +196,11 @@ TEMPLATE_TEST_CASE("SO3 jacobian coefficients accuracy", "[SO3][accuracy]", floa
     double const errK = relError(k.K, c.K);
     INFO(c.label << ": A " << errA << " eps, B " << errB << " eps, C " << errC << " eps, D " << errD << " eps, K "
                  << errK << " eps");
-    CHECK(errA <= coeffTolerance);
-    CHECK(errB <= coeffTolerance);
-    CHECK(errC <= coeffTolerance);
-    CHECK(errD <= coeffDTolerance);
-    CHECK(errK <= coeffTolerance);
+    CHECK(errA <= kCoeffTolerance);
+    CHECK(errB <= kCoeffTolerance);
+    CHECK(errC <= kCoeffTolerance);
+    CHECK(errD <= kCoeffDTolerance);
+    CHECK(errK <= kCoeffTolerance);
   }
 }
 
@@ -217,13 +217,13 @@ template <class S> double rotationError(SO3<S> const &got, SO3<S> const &exact) 
   return static_cast<double>((got - exact).cwiseAbs().maxCoeff()) / static_cast<double>(Constants<S>::epsilon);
 }
 
-constexpr double rollPitchYawToSo3Tolerance = 3.0;
+constexpr double kRollPitchYawToSo3Tolerance = 3.0;
 // so3ToRollPitchYaw: rollPitchYawToSo3 of its result against its input (a few roundings of each), the pitch against the
 // exact one
-constexpr double so3ToRollPitchYawRoundTripTolerance = 6.0;
-constexpr double so3ToRollPitchYawPitchTolerance = 3.0;
+constexpr double kSo3ToRollPitchYawRoundTripTolerance = 6.0;
+constexpr double kSo3ToRollPitchYawPitchTolerance = 3.0;
 // roll and yaw each alone are conditioned by 1 / cos(pitch): the error times cos(pitch)
-constexpr double so3ToRollPitchYawAngleTolerance = 4.0;
+constexpr double kSo3ToRollPitchYawAngleTolerance = 4.0;
 
 /// checks so3ToRollPitchYaw<P> on every case: the round trip and the pitch; away from the gimbal lock (cos(pitch) >
 /// epsilon) roll and yaw; at the gimbal lock the angle P names is 0; so3ToRollPitchYawChecked empty below sqrt(epsilon)
@@ -243,13 +243,13 @@ template <class S, GimbalPolicy P> void checkSo3ToRollPitchYaw() {
     INFO(c.label << ": rpy " << rpy.transpose() << ", round trip " << roundTrip << " eps, pitch " << errPitch
                  << " eps, gimbal " << gimbal);
     CHECK(rpy.allFinite());
-    CHECK(roundTrip <= so3ToRollPitchYawRoundTripTolerance);
-    CHECK(errPitch <= so3ToRollPitchYawPitchTolerance);
+    CHECK(roundTrip <= kSo3ToRollPitchYawRoundTripTolerance);
+    CHECK(errPitch <= kSo3ToRollPitchYawPitchTolerance);
     if (gimbal) {
       CHECK(std::fpclassify(rpy(P == GimbalPolicy::kRollZero ? 0 : 2)) == FP_ZERO);
     } else {
-      CHECK(angleError(rpy(0), c.rpy[0]) * cosPitch <= so3ToRollPitchYawAngleTolerance);
-      CHECK(angleError(rpy(2), c.rpy[2]) * cosPitch <= so3ToRollPitchYawAngleTolerance);
+      CHECK(angleError(rpy(0), c.rpy[0]) * cosPitch <= kSo3ToRollPitchYawAngleTolerance);
+      CHECK(angleError(rpy(2), c.rpy[2]) * cosPitch <= kSo3ToRollPitchYawAngleTolerance);
     }
     CHECK(so3ToRollPitchYawChecked(R).has_value() == !checkedGimbal);
   }
@@ -271,7 +271,7 @@ TEMPLATE_TEST_CASE("SO3 rollPitchYawToSo3 accuracy", "[SO3][accuracy]", float32_
     err /= static_cast<double>(Constants<S>::epsilon);
     maxErr = std::max(maxErr, err);
     INFO(c.label << ": error " << err << " eps");
-    CHECK(err <= rollPitchYawToSo3Tolerance);
+    CHECK(err <= kRollPitchYawToSo3Tolerance);
   }
   INFO("max error " << maxErr << " eps");
   SUCCEED();

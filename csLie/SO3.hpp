@@ -100,7 +100,8 @@ template <class Derived>
 Eigen::Matrix3<typename Derived::Scalar> so3RightJacobianInverse(Eigen::MatrixBase<Derived> const &delta);
 
 /// @brief the rotation perturbed on the left, exp(delta) rot (delta in the world frame)
-/// @tparam Derived1, Derived2 template to support generic matrix
+/// @tparam Derived1 template to support generic matrix (rot)
+/// @tparam Derived2 template to support generic matrix (delta)
 /// @param rot the rotation matrix
 /// @param delta a 3d vector, the so3 tangent vector
 /// @throw if rot is not a 3x3 or delta not a 3x1 matrix (DEBUG only)
@@ -109,7 +110,8 @@ SO3<typename Derived1::Scalar> so3OplusLeft(Eigen::MatrixBase<Derived1> const &r
                                             Eigen::MatrixBase<Derived2> const &delta);
 
 /// @brief the rotation perturbed on the right, rot exp(delta) (delta in the body frame)
-/// @tparam Derived1, Derived2 template to support generic matrix
+/// @tparam Derived1 template to support generic matrix (rot)
+/// @tparam Derived2 template to support generic matrix (delta)
 /// @param rot the rotation matrix
 /// @param delta a 3d vector, the so3 tangent vector
 /// @throw if rot is not a 3x3 or delta not a 3x1 matrix (DEBUG only)

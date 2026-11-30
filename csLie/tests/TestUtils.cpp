@@ -12,15 +12,15 @@ TEMPLATE_TEST_CASE("Utils test - normalize", "[SO3]", float32_t, float64_t) {
   Eigen::Vector3<S> const u(std::sqrt(S(3)) / S(3), std::sqrt(S(3)) / S(3), std::sqrt(S(3)) / S(3));
   NormalizedWithJacobian<S> ret{normalizeWithJacobian(u)};
   REQUIRE((ret.unit - u).isZero());
-  Eigen::Matrix3<S> jacobian_gt;
-  jacobian_gt << S(2) / S(3), S(-1) / S(3), S(-1) / S(3), S(-1) / S(3), S(2) / S(3), S(-1) / S(3), S(-1) / S(3),
+  Eigen::Matrix3<S> jacobianGt;
+  jacobianGt << S(2) / S(3), S(-1) / S(3), S(-1) / S(3), S(-1) / S(3), S(2) / S(3), S(-1) / S(3), S(-1) / S(3),
       S(-1) / S(3), S(2) / S(3);
-  REQUIRE((ret.jacobian - jacobian_gt).isZero());
+  REQUIRE((ret.jacobian - jacobianGt).isZero());
 
   ret = normalizeWithJacobian(Eigen::Vector3<S>(2, 0, 0));
   REQUIRE((ret.unit - Eigen::Vector3<S>::UnitX()).isZero());
-  jacobian_gt << 0, 0, 0, 0, 0.5, 0, 0, 0, 0.5;
-  REQUIRE((ret.jacobian - jacobian_gt).isZero());
+  jacobianGt << 0, 0, 0, 0, 0.5, 0, 0, 0, 0.5;
+  REQUIRE((ret.jacobian - jacobianGt).isZero());
 }
 
 TEMPLATE_TEST_CASE("Utils test - normalize, vector wrong size", "[SO3]", float32_t, float64_t) {

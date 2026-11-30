@@ -23,9 +23,9 @@ TEMPLATE_TEST_CASE("SO3 test - base", "[SO3]", float32_t, float64_t) {
   // exp the 90deg on z (M_PI / 2), expect [0 -1 0; 1 0 0; 0 0 1]
   SO3Tangent<S> const rotZ90(0, 0, csCore::math::degToRad(S(90.0)));
   SO3<S> const exp90{so3Exp(rotZ90)};
-  SO3<S> exp90_gt{};
-  exp90_gt << 0, -1, 0, 1, 0, 0, 0, 0, 1;
-  REQUIRE((exp90 - exp90_gt).isZero());
+  SO3<S> exp90Gt{};
+  exp90Gt << 0, -1, 0, 1, 0, 0, 0, 0, 1;
+  REQUIRE((exp90 - exp90Gt).isZero());
 
   // log of identity is 0
   REQUIRE(so3Log(rI).isZero());
@@ -44,8 +44,8 @@ TEMPLATE_TEST_CASE("SO3 test - base", "[SO3]", float32_t, float64_t) {
     // log(exp(d)) = d
     SO3Tangent<S> const logV = so3Log(R);
 
-    SO3<S> const RlogV = so3Exp(logV);
-    REQUIRE((RlogV - R).isZero());
+    SO3<S> const rLogV = so3Exp(logV);
+    REQUIRE((rLogV - R).isZero());
 
     // exp(log(exp(d))) * exp(d)^T = I
     REQUIRE((so3Exp(so3Log(so3Exp(randV))) * so3Exp(randV).transpose() - SO3<S>::Identity()).isZero());
@@ -73,23 +73,23 @@ TEMPLATE_TEST_CASE("SO3 test - from/to RPY", "[SO3]", float32_t, float64_t) {
   // 1 axis only
   {
     S a = csCore::math::degToRad(S(23.0));
-    Eigen::Vector3<S> vz_gt(0, 0, a);
-    Eigen::Vector3<S> vy_gt(0, a, 0);
-    Eigen::Vector3<S> vx_gt(a, 0, 0);
-    SO3<S> rz{rollPitchYawToSo3(vz_gt)};
-    SO3<S> ry{rollPitchYawToSo3(vy_gt)};
-    SO3<S> rx{rollPitchYawToSo3(vx_gt)};
+    Eigen::Vector3<S> vzGt(0, 0, a);
+    Eigen::Vector3<S> vyGt(0, a, 0);
+    Eigen::Vector3<S> vxGt(a, 0, 0);
+    SO3<S> rz{rollPitchYawToSo3(vzGt)};
+    SO3<S> ry{rollPitchYawToSo3(vyGt)};
+    SO3<S> rx{rollPitchYawToSo3(vxGt)};
 
-    SO3<S> rz_gt;
-    rz_gt = Eigen::AngleAxis<S>(a, Eigen::Vector3<S>::UnitZ());
-    SO3<S> ry_gt;
-    ry_gt = Eigen::AngleAxis<S>(a, Eigen::Vector3<S>::UnitY());
-    SO3<S> rx_gt;
-    rx_gt = Eigen::AngleAxis<S>(a, Eigen::Vector3<S>::UnitX());
+    SO3<S> rzGt;
+    rzGt = Eigen::AngleAxis<S>(a, Eigen::Vector3<S>::UnitZ());
+    SO3<S> ryGt;
+    ryGt = Eigen::AngleAxis<S>(a, Eigen::Vector3<S>::UnitY());
+    SO3<S> rxGt;
+    rxGt = Eigen::AngleAxis<S>(a, Eigen::Vector3<S>::UnitX());
 
-    REQUIRE((rz_gt - rz).isZero());
-    REQUIRE((ry_gt - ry).isZero());
-    REQUIRE((rx_gt - rx).isZero());
+    REQUIRE((rzGt - rz).isZero());
+    REQUIRE((ryGt - ry).isZero());
+    REQUIRE((rxGt - rx).isZero());
 
     Eigen::Vector3<S> vz = so3ToRollPitchYaw(rz);
     Eigen::Vector3<S> vy = so3ToRollPitchYaw(ry);
@@ -99,24 +99,24 @@ TEMPLATE_TEST_CASE("SO3 test - from/to RPY", "[SO3]", float32_t, float64_t) {
     SO3<S> rvy{rollPitchYawToSo3(vy)};
     SO3<S> rvx{rollPitchYawToSo3(vx)};
 
-    REQUIRE((rz_gt - rvz).isZero());
-    REQUIRE((ry_gt - rvy).isZero());
-    REQUIRE((rx_gt - rvx).isZero());
+    REQUIRE((rzGt - rvz).isZero());
+    REQUIRE((ryGt - rvy).isZero());
+    REQUIRE((rxGt - rvx).isZero());
   }
   // 3 axis
   {
     Eigen::Vector3<S> a(csCore::math::degToRad(S(23.0)), csCore::math::degToRad(S(57.0)),
                         csCore::math::degToRad(S(82.0)));
     SO3<S> r{rollPitchYawToSo3(a)};
-    Eigen::Vector3<S> a_r{so3ToRollPitchYaw(r)};
-    SO3<S> r_a_r{rollPitchYawToSo3(a_r)};
+    Eigen::Vector3<S> aR{so3ToRollPitchYaw(r)};
+    SO3<S> rAR{rollPitchYawToSo3(aR)};
 
-    SO3<S> r_e;
-    r_e = Eigen::AngleAxis<S>(a(2), Eigen::Vector3<S>::UnitZ()) *
-          Eigen::AngleAxis<S>(a(1), Eigen::Vector3<S>::UnitY()) * Eigen::AngleAxis<S>(a(0), Eigen::Vector3<S>::UnitX());
+    SO3<S> rE;
+    rE = Eigen::AngleAxis<S>(a(2), Eigen::Vector3<S>::UnitZ()) * Eigen::AngleAxis<S>(a(1), Eigen::Vector3<S>::UnitY()) *
+         Eigen::AngleAxis<S>(a(0), Eigen::Vector3<S>::UnitX());
 
-    REQUIRE((r_a_r - r).isZero());
-    REQUIRE((r - r_e).isZero());
+    REQUIRE((rAR - r).isZero());
+    REQUIRE((r - rE).isZero());
   }
 }
 

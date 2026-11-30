@@ -48,7 +48,8 @@ SE2<typename Derived::Scalar> xyYawToSe2(Eigen::MatrixBase<Derived> const &xy, t
 
 /// @brief create a SE2 rototranslation from a position (x, y) and a yaw angle in radians, as xyYawToSe2(Vector3)
 /// @tparam S the scalar type
-/// @param x, y the position
+/// @param x the position, x
+/// @param y the position, y
 /// @param yawRad the yaw angle in radians
 /// @return the rototranslation in SE2
 template <class S> std::enable_if_t<std::is_floating_point<S>::value, SE2<S>> xyYawToSe2(S x, S y, S yawRad);
