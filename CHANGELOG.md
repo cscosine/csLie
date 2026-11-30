@@ -2,7 +2,7 @@
 
 The changes of each csLie release that matter to the code using it. csLie is released with csfoundation.
 
-## v0.2.0 (unreleased)
+## v0.2.0 (2026-11-30)
 
 Accuracy: every exp, log and jacobian is accurate to a few epsilon at every angle, in `float32_t` and `float64_t`,
 tested against results computed in quad precision (`csLie/tests/reference/`). Before, several lost most of their
