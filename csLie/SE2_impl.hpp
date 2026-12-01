@@ -52,7 +52,7 @@ template <class Derived> SE2Tangent<typename Derived::Scalar> se2Log(Eigen::Matr
 
 template <class S> SE2Tangent<S> se2Log(SE2<S> const &transf) { return se2Log(transf.matrix()); }
 
-template <class S> std::enable_if_t<std::is_floating_point<S>::value, SE2<S>> xyYawToSe2(S x, S y, S yawRad) {
+template <class S> std::enable_if_t<std::is_floating_point_v<S>, SE2<S>> xyYawToSe2(S x, S y, S yawRad) {
   SE2<S> Rt{};
   Rt.linear() = so2Exp<S>(yawRad);
   Rt(0, 2) = x;

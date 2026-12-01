@@ -18,7 +18,7 @@ template <class Derived> SO2<typename Derived::Scalar> so2Exp(Eigen::MatrixBase<
 /// @tparam S scalar type
 /// @param delta a scalar vector representing the so2 tangent vector
 /// @return the rotation matrix in SO2 from the so2 tangent vector
-template <class S, class RetType = SO2<S>> std::enable_if_t<std::is_floating_point<S>::value, RetType> so2Exp(S delta);
+template <class S, class RetType = SO2<S>> std::enable_if_t<std::is_floating_point_v<S>, RetType> so2Exp(S delta);
 
 /// @brief compute the log of a SO2 rotation to a so2 vector, i.e., a scalar
 /// angle

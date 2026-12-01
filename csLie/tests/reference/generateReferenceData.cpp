@@ -508,40 +508,40 @@ int main(int argc, char **argv) {
   }
   std::string const folder = argv[1];
   bool const ok = writeGroup(folder, "SO3", [] {
-    so3LogCases<float>("so3LogCasesF32");
-    so3LogCases<double>("so3LogCasesF64");
-    so3MatrixCases<float>("so3ExpCasesF32", ref::so3Exp);
-    so3MatrixCases<double>("so3ExpCasesF64", ref::so3Exp);
-    so3MatrixCases<float>("so3JlCasesF32", ref::so3Jl);
-    so3MatrixCases<double>("so3JlCasesF64", ref::so3Jl);
-    so3MatrixCases<float>("so3JlInvCasesF32", ref::so3JlInv);
-    so3MatrixCases<double>("so3JlInvCasesF64", ref::so3JlInv);
-    rpyCases<float>("rpyCasesF32");
-    rpyCases<double>("rpyCasesF64");
-    coeffCases<float>("coeffCasesF32");
-    coeffCases<double>("coeffCasesF64");
+    so3LogCases<float>("kSo3LogCasesF32");
+    so3LogCases<double>("kSo3LogCasesF64");
+    so3MatrixCases<float>("kSo3ExpCasesF32", ref::so3Exp);
+    so3MatrixCases<double>("kSo3ExpCasesF64", ref::so3Exp);
+    so3MatrixCases<float>("kSo3JlCasesF32", ref::so3Jl);
+    so3MatrixCases<double>("kSo3JlCasesF64", ref::so3Jl);
+    so3MatrixCases<float>("kSo3JlInvCasesF32", ref::so3JlInv);
+    so3MatrixCases<double>("kSo3JlInvCasesF64", ref::so3JlInv);
+    rpyCases<float>("kRpyCasesF32");
+    rpyCases<double>("kRpyCasesF64");
+    coeffCases<float>("kCoeffCasesF32");
+    coeffCases<double>("kCoeffCasesF64");
   });
   bool const okSe2 = writeGroup(folder, "SE2", [] {
-    se2ExpCases<float>("se2ExpCasesF32");
-    se2ExpCases<double>("se2ExpCasesF64");
-    se2LogCases<float>("se2LogCasesF32");
-    se2LogCases<double>("se2LogCasesF64");
+    se2ExpCases<float>("kSe2ExpCasesF32");
+    se2ExpCases<double>("kSe2ExpCasesF64");
+    se2LogCases<float>("kSe2LogCasesF32");
+    se2LogCases<double>("kSe2LogCasesF64");
   });
   bool const okS2 = writeGroup(folder, "S2", [] {
-    s2ExpCases<float>("s2ExpCasesF32");
-    s2ExpCases<double>("s2ExpCasesF64");
-    s2FrameCases<float>("s2FrameCasesF32");
-    s2FrameCases<double>("s2FrameCasesF64");
-    s2OplusCases<float>("s2OplusCasesF32");
-    s2OplusCases<double>("s2OplusCasesF64");
-    s2OplusInverseCases<float>("s2OplusInverseCasesF32");
-    s2OplusInverseCases<double>("s2OplusInverseCasesF64");
+    s2ExpCases<float>("kS2ExpCasesF32");
+    s2ExpCases<double>("kS2ExpCasesF64");
+    s2FrameCases<float>("kS2FrameCasesF32");
+    s2FrameCases<double>("kS2FrameCasesF64");
+    s2OplusCases<float>("kS2OplusCasesF32");
+    s2OplusCases<double>("kS2OplusCasesF64");
+    s2OplusInverseCases<float>("kS2OplusInverseCasesF32");
+    s2OplusInverseCases<double>("kS2OplusInverseCasesF64");
   });
   bool const okSe3 = writeGroup(folder, "SE3", [] {
-    se3ExpCases<float>("se3ExpCasesF32");
-    se3ExpCases<double>("se3ExpCasesF64");
-    se3LogCases<float>("se3LogCasesF32");
-    se3LogCases<double>("se3LogCasesF64");
+    se3ExpCases<float>("kSe3ExpCasesF32");
+    se3ExpCases<double>("kSe3ExpCasesF64");
+    se3LogCases<float>("kSe3LogCasesF32");
+    se3LogCases<double>("kSe3LogCasesF64");
   });
   return ok && okSe2 && okS2 && okSe3 ? 0 : 1;
 }

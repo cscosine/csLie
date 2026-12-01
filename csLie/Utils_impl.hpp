@@ -14,7 +14,7 @@ NormalizedWithJacobian<typename Derived::Scalar> normalizeWithJacobian(Eigen::Ma
   CSLIE_ASSERT_DEBUG(csCore::eigenUtils::isSameSizeStaticOrDynamic(v, Eigen::Matrix<S, 3, 1>()),
                      "normalizeWithJacobian, v required to be 3x1");
 
-  CSLIE_ASSERT_PARANOID(std::abs(v.squaredNorm()) >= Constants<S>::epsilon,
+  CSLIE_ASSERT_PARANOID(std::abs(v.squaredNorm()) >= Constants<S>::kEpsilon,
                         "normalizeWithJacobian, input vector is zero");
 
   NormalizedWithJacobian<typename Derived::Scalar> out;
@@ -22,21 +22,21 @@ NormalizedWithJacobian<typename Derived::Scalar> normalizeWithJacobian(Eigen::Ma
   Eigen::Matrix<S, 3, 1> const in2 = v.cwiseAbs2();
   S const normSq = in2.sum();
   S const norm = std::sqrt(normSq);
-  S const norm_3_2 = normSq * norm;
+  S const normCubed = normSq * norm;
 
   out.unit = v / norm;
 
-  out.jacobian(0, 0) = 1 / norm - in2.x() / norm_3_2;
-  out.jacobian(0, 1) = -v(0, 0) * v(1, 0) / norm_3_2;
-  out.jacobian(0, 2) = -v(0, 0) * v(2, 0) / norm_3_2;
+  out.jacobian(0, 0) = 1 / norm - in2.x() / normCubed;
+  out.jacobian(0, 1) = -v(0, 0) * v(1, 0) / normCubed;
+  out.jacobian(0, 2) = -v(0, 0) * v(2, 0) / normCubed;
 
   out.jacobian(1, 0) = out.jacobian(0, 1);
-  out.jacobian(1, 1) = 1 / norm - in2.y() / norm_3_2;
-  out.jacobian(1, 2) = -v(1, 0) * v(2, 0) / norm_3_2;
+  out.jacobian(1, 1) = 1 / norm - in2.y() / normCubed;
+  out.jacobian(1, 2) = -v(1, 0) * v(2, 0) / normCubed;
 
   out.jacobian(2, 0) = out.jacobian(0, 2);
   out.jacobian(2, 1) = out.jacobian(1, 2);
-  out.jacobian(2, 2) = 1 / norm - in2.z() / norm_3_2;
+  out.jacobian(2, 2) = 1 / norm - in2.z() / normCubed;
 
   return out;
 }

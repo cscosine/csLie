@@ -52,7 +52,7 @@ SE2<typename Derived::Scalar> xyYawToSe2(Eigen::MatrixBase<Derived> const &xy, t
 /// @param y the position, y
 /// @param yawRad the yaw angle in radians
 /// @return the rototranslation in SE2
-template <class S> std::enable_if_t<std::is_floating_point<S>::value, SE2<S>> xyYawToSe2(S x, S y, S yawRad);
+template <class S> std::enable_if_t<std::is_floating_point_v<S>, SE2<S>> xyYawToSe2(S x, S y, S yawRad);
 
 /// @brief the position (x, y) and the yaw angle in radians, in (-pi, pi], of a SE2 rototranslation: the inverse of
 /// xyYawToSe2 (not the se2 log)

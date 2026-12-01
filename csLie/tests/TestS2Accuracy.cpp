@@ -33,10 +33,10 @@ constexpr double kS2RoundTripTolerance = 6.0;
       return testReference::name##F64;                                                                                 \
     }                                                                                                                  \
   }
-CSLIE_CASES(s2ExpCases, s2ExpCases)
-CSLIE_CASES(s2FrameCases, s2FrameCases)
-CSLIE_CASES(s2OplusCases, s2OplusCases)
-CSLIE_CASES(s2OplusInverseCases, s2OplusInverseCases)
+CSLIE_CASES(s2ExpCases, kS2ExpCases)
+CSLIE_CASES(s2FrameCases, kS2FrameCases)
+CSLIE_CASES(s2OplusCases, kS2OplusCases)
+CSLIE_CASES(s2OplusInverseCases, kS2OplusInverseCases)
 #undef CSLIE_CASES
 
 template <class S, std::size_t N> Eigen::Matrix<S, static_cast<int>(N), 1> vec(double const (&a)[N]) {
@@ -51,7 +51,7 @@ template <class S, int R, int C> double absError(Eigen::Matrix<S, R, C> const &g
   double err = 0;
   for (int i = 0; i < R * C; ++i)
     err = std::max(err, std::abs(static_cast<double>(got(i / C, i % C)) - exact[i]));
-  return err / static_cast<double>(Constants<S>::epsilon);
+  return err / static_cast<double>(Constants<S>::kEpsilon);
 }
 
 } // namespace
@@ -111,7 +111,7 @@ TEMPLATE_TEST_CASE("S2 oplus inverse accuracy", "[S2][accuracy]", float32_t, flo
     double const conditioning = theta > 0 ? std::max(1.0, theta / std::sin(theta)) : 1.0;
     double const err =
         std::hypot(static_cast<double>(delta(0)) - c.delta[0], static_cast<double>(delta(1)) - c.delta[1]) /
-        std::max(theta, 1e-300) / conditioning / static_cast<double>(Constants<S>::epsilon);
+        std::max(theta, 1e-300) / conditioning / static_cast<double>(Constants<S>::kEpsilon);
     bool const antipodal = std::fpclassify(c.w[0] + c.v[0]) == FP_ZERO && std::fpclassify(c.w[1] + c.v[1]) == FP_ZERO &&
                            std::fpclassify(c.w[2] + c.v[2]) == FP_ZERO;
     double const roundTrip = absError(S2<S>(s2Oplus(v, delta)), c.w);

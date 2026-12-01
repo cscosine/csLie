@@ -87,7 +87,7 @@ template <class Derived1, class Derived2>
 Eigen::Matrix<typename Derived1::Scalar, 3, 6> se3PointJacobianRight(Eigen::MatrixBase<Derived1> const &rot,
                                                                      Eigen::MatrixBase<Derived2> const &point) {
   using S = typename Derived1::Scalar;
-  static_assert(std::is_same<S, typename Derived2::Scalar>::value, "se3PointJacobianRight needs equal scalar types");
+  static_assert(std::is_same_v<S, typename Derived2::Scalar>, "se3PointJacobianRight needs equal scalar types");
   CSLIE_ASSERT_DEBUG(csCore::eigenUtils::isSameSizeStaticOrDynamic(rot, SO3<S>()), "rot required to be 3x3");
   CSLIE_ASSERT_DEBUG(csCore::eigenUtils::isSameSizeStaticOrDynamic(point, Point3d<S>()), "point required to be 3x1");
 
@@ -99,12 +99,12 @@ Eigen::Matrix<typename Derived1::Scalar, 3, 6> se3PointJacobianRight(Eigen::Matr
 }
 
 template <class S, class Derived> SE3<S> se3OplusLeft(SE3<S> const &transf, Eigen::MatrixBase<Derived> const &delta) {
-  static_assert(std::is_same<S, typename Derived::Scalar>::value, "se3OplusLeft needs equal scalar types");
+  static_assert(std::is_same_v<S, typename Derived::Scalar>, "se3OplusLeft needs equal scalar types");
   return SE3<S>(se3Exp(delta) * transf);
 }
 
 template <class S, class Derived> SE3<S> se3OplusRight(SE3<S> const &transf, Eigen::MatrixBase<Derived> const &delta) {
-  static_assert(std::is_same<S, typename Derived::Scalar>::value, "se3OplusRight needs equal scalar types");
+  static_assert(std::is_same_v<S, typename Derived::Scalar>, "se3OplusRight needs equal scalar types");
   return SE3<S>(transf * se3Exp(delta));
 }
 

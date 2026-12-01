@@ -6,7 +6,7 @@
 
 namespace csLie::testReference {
 
-inline constexpr S2ExpCase s2ExpCasesF32[] = {
+inline constexpr S2ExpCase kS2ExpCasesF32[] = {
     {"0 b1", {0x0p+0, 0x0p+0}, {0x1p+0, 0x0p+0, 0x0p+0}},
     {"1e-12 b1", {0x1.197998p-40, 0x0p+0}, {0x1p+0, 0x1.197998p-40, 0x0p+0}},
     {"1e-12 b2", {0x0p+0, 0x1.197998p-40}, {0x1p+0, 0x0p+0, 0x1.197998p-40}},
@@ -94,7 +94,7 @@ inline constexpr S2ExpCase s2ExpCasesF32[] = {
     {"10 d2", {-0x1.666666p+1, 0x1.333334p+3}, {-0x1.ad9ac21fd3718p-1, 0x1.37f6afc0f26a4p-3, -0x1.0b65bc36553e7p-1}},
 };
 
-inline constexpr S2ExpCase s2ExpCasesF64[] = {
+inline constexpr S2ExpCase kS2ExpCasesF64[] = {
     {"0 b1", {0x0p+0, 0x0p+0}, {0x1p+0, 0x0p+0, 0x0p+0}},
     {"1e-12 b1", {0x1.19799812dea11p-40, 0x0p+0}, {0x1p+0, 0x1.19799812dea11p-40, 0x0p+0}},
     {"1e-12 b2", {0x0p+0, 0x1.19799812dea11p-40}, {0x1p+0, 0x0p+0, 0x1.19799812dea11p-40}},
@@ -182,7 +182,7 @@ inline constexpr S2ExpCase s2ExpCasesF64[] = {
     {"10 d2", {-0x1.6666666666667p+1, 0x1.3333333333333p+3}, {-0x1.ad9ac890c6b2p-1, 0x1.37f6a5b24fcadp-3, -0x1.0b65b298d6adcp-1}},
 };
 
-inline constexpr S2FrameCase s2FrameCasesF32[] = {
+inline constexpr S2FrameCase kS2FrameCasesF32[] = {
     {"x", {0x1p+0, 0x0p+0, 0x0p+0}, {0x1p+0, 0x0p+0, -0x0p+0, 0x0p+0, 0x0p+0, 0x1p+0, 0x0p+0, -0x1p+0, 0x0p+0}},
     {"-x", {-0x1p+0, 0x0p+0, 0x0p+0}, {-0x1p+0, -0x0p+0, -0x0p+0, 0x0p+0, 0x0p+0, -0x1p+0, 0x0p+0, -0x1p+0, 0x0p+0}},
     {"y", {0x0p+0, 0x1p+0, 0x0p+0}, {0x0p+0, -0x1p+0, 0x0p+0, 0x1p+0, 0x0p+0, -0x0p+0, 0x0p+0, 0x0p+0, 0x1p+0}},
@@ -196,7 +196,7 @@ inline constexpr S2FrameCase s2FrameCasesF32[] = {
     {"switch+", {0x1.70dc84p-1, -0x1.00275cp-1, 0x1.ebd0bp-2}, {0x1.70dc84p-1, 0x1.93f65403ba947p-2, 0x1.240aeba8c07abp-1, -0x1.00275cp-1, -0x1.188781d1d225ep-2, 0x1.a48a9a7b62e86p-1, 0x1.ebd0bp-2, -0x1.c114a82615dfbp-1, 0x0p+0}},
 };
 
-inline constexpr S2FrameCase s2FrameCasesF64[] = {
+inline constexpr S2FrameCase kS2FrameCasesF64[] = {
     {"x", {0x1p+0, 0x0p+0, 0x0p+0}, {0x1p+0, 0x0p+0, -0x0p+0, 0x0p+0, 0x0p+0, 0x1p+0, 0x0p+0, -0x1p+0, 0x0p+0}},
     {"-x", {-0x1p+0, 0x0p+0, 0x0p+0}, {-0x1p+0, -0x0p+0, -0x0p+0, 0x0p+0, 0x0p+0, -0x1p+0, 0x0p+0, -0x1p+0, 0x0p+0}},
     {"y", {0x0p+0, 0x1p+0, 0x0p+0}, {0x0p+0, -0x1p+0, 0x0p+0, 0x1p+0, 0x0p+0, -0x0p+0, 0x0p+0, 0x0p+0, 0x1p+0}},
@@ -210,7 +210,7 @@ inline constexpr S2FrameCase s2FrameCasesF64[] = {
     {"switch+", {0x1.70dc839d17f59p-1, -0x1.00275b65fb4e1p-1, 0x1.ebd0af7c1ff21p-2}, {0x1.70dc839d17f59p-1, 0x1.93f653c331af7p-2, 0x1.240aeb671dab9p-1, -0x1.00275b65fb4e1p-1, -0x1.188781478d2b9p-2, 0x1.a48a9aa8f7867p-1, 0x1.ebd0af7c1ff21p-2, -0x1.c114a77cfeca4p-1, 0x0p+0}},
 };
 
-inline constexpr S2OplusCase s2OplusCasesF32[] = {
+inline constexpr S2OplusCase kS2OplusCasesF32[] = {
     {"x 0 d1", {0x1p+0, 0x0p+0, 0x0p+0}, {0x0p+0, -0x0p+0}, {0x1p+0, 0x0p+0, 0x0p+0}},
     {"x 1e-8 d1", {0x1p+0, 0x0p+0, 0x0p+0}, {0x1.9c511ep-28, -0x1.12e0bep-27}, {0x1p+0, -0x1.12e0bep-27, -0x1.9c511ep-28}},
     {"x 1e-8 d2", {0x1p+0, 0x0p+0, 0x0p+0}, {-0x1.80d43ep-29, 0x1.49da7ep-27}, {0x1p+0, 0x1.49da7ep-27, 0x1.80d43ep-29}},
@@ -378,7 +378,7 @@ inline constexpr S2OplusCase s2OplusCasesF32[] = {
     {"switch+ 4 d2", {0x1.70dc84p-1, -0x1.00275cp-1, 0x1.ebd0bp-2}, {-0x1.1eb852p+0, 0x1.eb851ep+1}, {-0x1.9a7b24774f3cbp-1, -0x1.4fa6b02c3130ep-2, -0x1.ffcbe73c04a61p-2}},
 };
 
-inline constexpr S2OplusCase s2OplusCasesF64[] = {
+inline constexpr S2OplusCase kS2OplusCasesF64[] = {
     {"x 0 d1", {0x1p+0, 0x0p+0, 0x0p+0}, {0x0p+0, -0x0p+0}, {0x1p+0, 0x0p+0, 0x0p+0}},
     {"x 1e-8 d1", {0x1p+0, 0x0p+0, 0x0p+0}, {0x1.9c511dc3a41dfp-28, -0x1.12e0be826d695p-27}, {0x1p+0, -0x1.12e0be826d695p-27, -0x1.9c511dc3a41dfp-28}},
     {"x 1e-8 d2", {0x1p+0, 0x0p+0, 0x0p+0}, {-0x1.80d43de9cc604p-29, 0x1.49da7e361ce4cp-27}, {0x1p+0, 0x1.49da7e361ce4cp-27, 0x1.80d43de9cc604p-29}},
@@ -546,7 +546,7 @@ inline constexpr S2OplusCase s2OplusCasesF64[] = {
     {"switch+ 4 d2", {0x1.70dc839d17f59p-1, -0x1.00275b65fb4e1p-1, 0x1.ebd0af7c1ff21p-2}, {-0x1.1eb851eb851ecp+0, 0x1.eb851eb851eb8p+1}, {-0x1.9a7b2372263f4p-1, -0x1.4fa6b63a4be11p-2, -0x1.ffcbe535359e1p-2}},
 };
 
-inline constexpr S2OplusInverseCase s2OplusInverseCasesF32[] = {
+inline constexpr S2OplusInverseCase kS2OplusInverseCasesF32[] = {
     {"x 0 d1", {0x1p+0, 0x0p+0, 0x0p+0}, {0x1p+0, 0x0p+0, 0x0p+0}, {0x0p+0, 0x0p+0}},
     {"x 1e-12 d1", {0x1p+0, 0x0p+0, 0x0p+0}, {0x1p+0, -0x1.c25c26p-41, -0x1.51c51cp-41}, {0x1.51c51cp-41, -0x1.c25c26p-41}},
     {"x 1e-12 d2", {0x1p+0, 0x0p+0, 0x0p+0}, {0x1p+0, 0x1.0e374ap-40, 0x1.3b4082p-42}, {-0x1.3b4082p-42, 0x1.0e374ap-40}},
@@ -945,7 +945,7 @@ inline constexpr S2OplusInverseCase s2OplusInverseCasesF32[] = {
     {"switch+ antipodal", {0x1.70dc84p-1, -0x1.00275cp-1, 0x1.ebd0bp-2}, {-0x1.70dc84p-1, 0x1.00275cp-1, -0x1.ebd0bp-2}, {0x1.921fb54442d18p+1, 0x0p+0}},
 };
 
-inline constexpr S2OplusInverseCase s2OplusInverseCasesF64[] = {
+inline constexpr S2OplusInverseCase kS2OplusInverseCasesF64[] = {
     {"x 0 d1", {0x1p+0, 0x0p+0, 0x0p+0}, {0x1p+0, 0x0p+0, 0x0p+0}, {0x0p+0, 0x0p+0}},
     {"x 1e-12 d1", {0x1p+0, 0x0p+0, 0x0p+0}, {0x1p+0, -0x1.c25c268497682p-41, -0x1.51c51ce3718e1p-41}, {0x1.51c51ce3718e1p-41, -0x1.c25c268497682p-41}},
     {"x 1e-12 d2", {0x1p+0, 0x0p+0, 0x0p+0}, {0x1p+0, 0x1.0e374a4f8e0b4p-40, 0x1.3b40815cd0628p-42}, {-0x1.3b40815cd0628p-42, 0x1.0e374a4f8e0b4p-40}},

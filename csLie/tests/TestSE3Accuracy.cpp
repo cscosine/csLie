@@ -21,17 +21,17 @@ constexpr double kSe3LogTolerance = 4.0;
 
 template <class S> auto const &se3ExpCases() {
   if constexpr (std::is_same_v<S, float32_t>) {
-    return testReference::se3ExpCasesF32;
+    return testReference::kSe3ExpCasesF32;
   } else {
-    return testReference::se3ExpCasesF64;
+    return testReference::kSe3ExpCasesF64;
   }
 }
 
 template <class S> auto const &se3LogCases() {
   if constexpr (std::is_same_v<S, float32_t>) {
-    return testReference::se3LogCasesF32;
+    return testReference::kSe3LogCasesF32;
   } else {
-    return testReference::se3LogCasesF64;
+    return testReference::kSe3LogCasesF64;
   }
 }
 
@@ -58,7 +58,7 @@ TEMPLATE_TEST_CASE("SE3 exp accuracy", "[SE3][accuracy]", float32_t, float64_t) 
       double const e = std::abs(static_cast<double>(T(i / 4, i % 4)) - c.T[i]);
       err = std::max(err, i % 4 == 3 ? e / scale : e);
     }
-    err /= static_cast<double>(Constants<S>::epsilon);
+    err /= static_cast<double>(Constants<S>::kEpsilon);
     maxErr = std::max(maxErr, err);
     INFO(c.label << ": error " << err << " eps");
     CHECK(T.matrix().allFinite());
@@ -79,7 +79,7 @@ TEMPLATE_TEST_CASE("SE3 log accuracy", "[SE3][accuracy]", float32_t, float64_t) 
     double d[6];
     for (int i = 0; i < 6; ++i)
       d[i] = static_cast<double>(xi(i)) - c.xi[i];
-    double const err = norm(d, 6) / std::max(1.0, norm(c.xi, 6)) / static_cast<double>(Constants<S>::epsilon);
+    double const err = norm(d, 6) / std::max(1.0, norm(c.xi, 6)) / static_cast<double>(Constants<S>::kEpsilon);
     maxErr = std::max(maxErr, err);
     INFO(c.label << ": log = " << xi.transpose() << ", error " << err << " eps");
     CHECK(xi.allFinite());

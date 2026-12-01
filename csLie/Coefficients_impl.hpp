@@ -45,7 +45,7 @@ template <class S> struct JCoeffs {
 template <class S> constexpr int cSeriesTerms() {
   S term = S(1) / S(6); // the first omitted term, 4^n / (2n + 3)!, at n = 0
   int n = 0;
-  while (term > Constants<S>::epsilon / S(64)) {
+  while (term > Constants<S>::kEpsilon / S(64)) {
     ++n;
     term *= S(4) / S((2 * n + 2) * (2 * n + 3));
   }

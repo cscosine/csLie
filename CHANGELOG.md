@@ -9,8 +9,11 @@ The changes of each csLie release that matter to the code using it. csLie is rel
   `Coverage` and `Sanitize` are new (never released: the quality checks). The undefined behavior sanitizer of the
   Paranoid installed headers check is gone (`Sanitize` has it, for the whole build). What to change in a project using
   csLie: move to csCMake 1.3.0 (see its CHANGELOG).
+- **Changed, breaking: `Constants<S>::epsilon` and `dummy_precision`** are `Constants<S>::kEpsilon` and
+  `kDummyPrecision` (the naming rules of class constants). What to change in the code using csLie: the two names.
 - Doxygen comments: one name per `@param` / `@tparam` (`SE2.hpp`, `SE3.hpp`, `SO3.hpp`; csCMake 1.3.0's
-  `-Wdocumentation`). The tests follow the naming rules (clang-tidy). No change in the API.
+  `-Wdocumentation`). The headers and the tests follow csCMake 1.3.0's `strict` clang-tidy checks: names, `_v` type
+  traits, `so3ToRollPitchYaw` returns its result without an optional in between. No other change in the API.
 
 ## v0.2.0 (2026-11-30)
 

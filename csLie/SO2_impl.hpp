@@ -15,7 +15,7 @@ template <class Derived> SO2<typename Derived::Scalar> so2Exp(Eigen::MatrixBase<
   return so2Exp(delta(0, 0));
 }
 
-template <class S, class RetType> std::enable_if_t<std::is_floating_point<S>::value, RetType> so2Exp(S delta) {
+template <class S, class RetType> std::enable_if_t<std::is_floating_point_v<S>, RetType> so2Exp(S delta) {
   using std::cos;
   using std::sin;
   SO2<S> res{};

@@ -13,7 +13,7 @@ namespace csLie {
 TEMPLATE_TEST_CASE("S2 test - base", "[S2]", float32_t, float64_t) {
   using S = TestType;
   // a double: the Catch2 matchers take double
-  double const precision = static_cast<double>(Constants<S>::dummy_precision);
+  double const precision = static_cast<double>(Constants<S>::kDummyPrecision);
 
   // create a unit vector v
   S2<S> const v{S2<S>::Random().normalized()};
@@ -60,9 +60,9 @@ TEMPLATE_TEST_CASE("S2 test - expression inputs read once", "[S2]", float32_t, f
   for (int i = 0; i < 100; ++i) {
     S2<S> const v = s2Exp(S2Tangent<S>::Random() * S(2));
     REQUIRE(v.allFinite());
-    REQUIRE(std::abs(v.norm() - S(1)) < S(8) * Constants<S>::epsilon);
+    REQUIRE(std::abs(v.norm() - S(1)) < S(8) * Constants<S>::kEpsilon);
     S2<S> const w = s2Oplus(S2<S>::UnitZ(), S2Tangent<S>::Random() * S(2));
-    REQUIRE(std::abs(w.norm() - S(1)) < S(8) * Constants<S>::epsilon);
+    REQUIRE(std::abs(w.norm() - S(1)) < S(8) * Constants<S>::kEpsilon);
     REQUIRE(csCore::eigenUtils::isValidRotationMatrix3D(so3Exp(SO3Tangent<S>::Random() * S(2))));
   }
 }
@@ -75,7 +75,7 @@ TEMPLATE_TEST_CASE("S2 test - plane fitting", "[S2]", float32_t, float64_t) {
 
   using S = TestType;
   // a double: the Catch2 matchers take double
-  double const precision = static_cast<double>(Constants<S>::dummy_precision);
+  double const precision = static_cast<double>(Constants<S>::kDummyPrecision);
 
   // generate a random rotation matrix
   Eigen::Transform<S, 3, Eigen::Isometry> Rt{Eigen::Transform<S, 3, Eigen::Isometry>::Identity()};

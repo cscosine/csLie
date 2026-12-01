@@ -27,7 +27,7 @@ TEMPLATE_TEST_CASE("SO2 test - base", "[SO2]", float32_t, float64_t) {
   REQUIRE((exp90 - exp90Gt).isZero());
 
   // a double: the Catch2 matchers take double
-  double const precision = static_cast<double>(Constants<S>::dummy_precision);
+  double const precision = static_cast<double>(Constants<S>::kDummyPrecision);
 
   // log of identity is 0
   REQUIRE_THAT(so2Log(rI), Catch::Matchers::WithinAbs(0.0, precision));

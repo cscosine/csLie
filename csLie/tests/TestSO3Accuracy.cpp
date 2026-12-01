@@ -27,55 +27,55 @@ constexpr double kSo3JTolerance = 4.0;
 
 template <class S> auto const &so3LogCases() {
   if constexpr (std::is_same_v<S, float32_t>) {
-    return testReference::so3LogCasesF32;
+    return testReference::kSo3LogCasesF32;
   } else {
-    return testReference::so3LogCasesF64;
+    return testReference::kSo3LogCasesF64;
   }
 }
 
 template <class S> auto const &so3ExpCases() {
   if constexpr (std::is_same_v<S, float32_t>) {
-    return testReference::so3ExpCasesF32;
+    return testReference::kSo3ExpCasesF32;
   } else {
-    return testReference::so3ExpCasesF64;
+    return testReference::kSo3ExpCasesF64;
   }
 }
 
 template <class S> auto const &so3JlCases() {
   if constexpr (std::is_same_v<S, float32_t>) {
-    return testReference::so3JlCasesF32;
+    return testReference::kSo3JlCasesF32;
   } else {
-    return testReference::so3JlCasesF64;
+    return testReference::kSo3JlCasesF64;
   }
 }
 
 template <class S> auto const &so3JlInvCases() {
   if constexpr (std::is_same_v<S, float32_t>) {
-    return testReference::so3JlInvCasesF32;
+    return testReference::kSo3JlInvCasesF32;
   } else {
-    return testReference::so3JlInvCasesF64;
+    return testReference::kSo3JlInvCasesF64;
   }
 }
 
 template <class S> auto const &rpyCases() {
   if constexpr (std::is_same_v<S, float32_t>) {
-    return testReference::rpyCasesF32;
+    return testReference::kRpyCasesF32;
   } else {
-    return testReference::rpyCasesF64;
+    return testReference::kRpyCasesF64;
   }
 }
 
 template <class S> auto const &coeffCases() {
   if constexpr (std::is_same_v<S, float32_t>) {
-    return testReference::coeffCasesF32;
+    return testReference::kCoeffCasesF32;
   } else {
-    return testReference::coeffCasesF64;
+    return testReference::kCoeffCasesF64;
   }
 }
 
 /// relative error of a coefficient, in epsilon of S
 template <class S> double relError(S const got, double const exact) {
-  return std::abs(static_cast<double>(got) - exact) / std::abs(exact) / static_cast<double>(Constants<S>::epsilon);
+  return std::abs(static_cast<double>(got) - exact) / std::abs(exact) / static_cast<double>(Constants<S>::kEpsilon);
 }
 
 double norm3(double x, double y, double z) { return std::sqrt(x * x + y * y + z * z); }
@@ -91,7 +91,7 @@ template <class S> double so3LogError(SO3Tangent<S> const &got, double const (&e
     double const f = 1.0 - 2.0 * pi / n;
     err = std::min(err, norm3(g[0] - f * exact[0], g[1] - f * exact[1], g[2] - f * exact[2]) / n);
   }
-  return err / static_cast<double>(Constants<S>::epsilon);
+  return err / static_cast<double>(Constants<S>::kEpsilon);
 }
 
 /// the largest error of the entries of a 3x3 matrix, relative to its largest exact entry (to 1 when smaller), in
@@ -103,7 +103,7 @@ template <class S> double matrixError(Eigen::Matrix<S, 3, 3> const &got, double 
     err = std::max(err, std::abs(static_cast<double>(got(i / 3, i % 3)) - exact[i]));
     scale = std::max(scale, std::abs(exact[i]));
   }
-  return err / scale / static_cast<double>(Constants<S>::epsilon);
+  return err / scale / static_cast<double>(Constants<S>::kEpsilon);
 }
 
 /// the condition number of J^-1 in theta: near 2 pi an error of epsilon in theta (computed as |omega|, rounded)
@@ -209,12 +209,12 @@ namespace {
 /// the error of an angle, in (-pi, pi], in epsilon of S
 template <class S> double angleError(S const got, double const exact) {
   double const d = static_cast<double>(got) - exact;
-  return std::abs(std::atan2(std::sin(d), std::cos(d))) / static_cast<double>(Constants<S>::epsilon);
+  return std::abs(std::atan2(std::sin(d), std::cos(d))) / static_cast<double>(Constants<S>::kEpsilon);
 }
 
 /// the largest error of the entries of a rotation, in epsilon of S
 template <class S> double rotationError(SO3<S> const &got, SO3<S> const &exact) {
-  return static_cast<double>((got - exact).cwiseAbs().maxCoeff()) / static_cast<double>(Constants<S>::epsilon);
+  return static_cast<double>((got - exact).cwiseAbs().maxCoeff()) / static_cast<double>(Constants<S>::kEpsilon);
 }
 
 constexpr double kRollPitchYawToSo3Tolerance = 3.0;
@@ -237,7 +237,7 @@ template <class S, GimbalPolicy P> void checkSo3ToRollPitchYaw() {
     double const roundTrip = rotationError<S>(rollPitchYawToSo3(rpy), R);
     double const errPitch = angleError(rpy(1), c.rpy[1]);
     double const cosPitch = std::cos(c.rpy[1]);
-    bool const gimbal = !(static_cast<S>(cosPitch) > Constants<S>::epsilon);
+    bool const gimbal = !(static_cast<S>(cosPitch) > Constants<S>::kEpsilon);
     bool const checkedGimbal = !(static_cast<S>(cosPitch) > rollPitchYawCheckedGimbalTolerance<S>());
     maxRoundTrip = std::max(maxRoundTrip, roundTrip);
     INFO(c.label << ": rpy " << rpy.transpose() << ", round trip " << roundTrip << " eps, pitch " << errPitch
@@ -268,7 +268,7 @@ TEMPLATE_TEST_CASE("SO3 rollPitchYawToSo3 accuracy", "[SO3][accuracy]", float32_
     double err = 0;
     for (int i = 0; i < 9; ++i)
       err = std::max(err, std::abs(static_cast<double>(R(i / 3, i % 3)) - c.R[i]));
-    err /= static_cast<double>(Constants<S>::epsilon);
+    err /= static_cast<double>(Constants<S>::kEpsilon);
     maxErr = std::max(maxErr, err);
     INFO(c.label << ": error " << err << " eps");
     CHECK(err <= kRollPitchYawToSo3Tolerance);

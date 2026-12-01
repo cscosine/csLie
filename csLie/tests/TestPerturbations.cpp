@@ -17,7 +17,7 @@ namespace {
 /// the step and the tolerance of a central difference: step eps^(1/3), error about eps^(2/3)
 template <class S> S fdStep() {
   using std::cbrt;
-  return cbrt(Constants<S>::epsilon);
+  return cbrt(Constants<S>::kEpsilon);
 }
 template <class S> S fdTolerance() { return S(100) * fdStep<S>() * fdStep<S>(); }
 

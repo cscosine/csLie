@@ -6,6 +6,7 @@
 #include <csLie/Constants.hpp>
 #include <csLie/SO3.hpp>
 #include <csLie/csLieAssert.hpp>
+#include <type_traits>
 
 namespace csLie {
 
@@ -160,7 +161,7 @@ Eigen::Matrix3<typename Derived::Scalar> so3LeftJacobianInverse(Eigen::MatrixBas
 
 template <class S> S rollPitchYawCheckedGimbalTolerance() {
   using std::sqrt;
-  return sqrt(Constants<S>::epsilon);
+  return sqrt(Constants<S>::kEpsilon);
 }
 
 namespace _private {
@@ -169,8 +170,9 @@ namespace _private {
 /// the angle P names is 0, or empty when checked. Pitch from atan2 (asin(-R(2, 0)) is inaccurate near +-pi / 2); one
 /// of roll and yaw directly, the other from rot with the first removed (as in Day, "Extracting Euler Angles from a
 /// Rotation Matrix", 2014): rollPitchYawToSo3 of the result gives rot back to a few epsilon at every pitch
-template <GimbalPolicy P, bool CHECKED, class Derived>
-std::optional<Eigen::Matrix<typename Derived::Scalar, 3, 1>>
+template <GimbalPolicy P, bool checked, class Derived>
+std::conditional_t<checked, std::optional<Eigen::Matrix<typename Derived::Scalar, 3, 1>>,
+                   Eigen::Matrix<typename Derived::Scalar, 3, 1>>
 so3ToRollPitchYawImpl(Eigen::MatrixBase<Derived> const &rot, typename Derived::Scalar const gimbalTolerance) {
   using S = typename Derived::Scalar;
   using std::atan2;
@@ -187,7 +189,7 @@ so3ToRollPitchYawImpl(Eigen::MatrixBase<Derived> const &rot, typename Derived::S
   S const cosPitch = hypot(R(0, 0), R(1, 0));
   S const pitch = atan2(-R(2, 0), cosPitch);
   bool const gimbal = !(cosPitch > gimbalTolerance);
-  if constexpr (CHECKED) {
+  if constexpr (checked) {
     if (gimbal) {
       return std::nullopt;
     }
@@ -215,7 +217,7 @@ so3ToRollPitchYawImpl(Eigen::MatrixBase<Derived> const &rot, typename Derived::S
 template <GimbalPolicy P, class Derived>
 Eigen::Matrix<typename Derived::Scalar, 3, 1> so3ToRollPitchYaw(Eigen::MatrixBase<Derived> const &rot,
                                                                 typename Derived::Scalar const gimbalTolerance) {
-  return *_private::so3ToRollPitchYawImpl<P, false>(rot, gimbalTolerance);
+  return _private::so3ToRollPitchYawImpl<P, false>(rot, gimbalTolerance);
 }
 
 template <class Derived>
@@ -234,28 +236,28 @@ template <class Derived> SO3<typename Derived::Scalar> rollPitchYawToSo3(Eigen::
 
   SO3<S> R;
 
-  S const roll_x = rpy(0, 0);
-  S const pitch_y = rpy(1, 0);
-  S const yaw_z = rpy(2, 0);
+  S const roll = rpy(0, 0);
+  S const pitch = rpy(1, 0);
+  S const yaw = rpy(2, 0);
 
-  S const c_a = cos(yaw_z);
-  S const s_a = sin(yaw_z);
-  S const c_b = cos(pitch_y);
-  S const s_b = sin(pitch_y);
-  S const c_c = cos(roll_x);
-  S const s_c = sin(roll_x);
+  S const cosYaw = cos(yaw);
+  S const sinYaw = sin(yaw);
+  S const cosPitch = cos(pitch);
+  S const sinPitch = sin(pitch);
+  S const cosRoll = cos(roll);
+  S const sinRoll = sin(roll);
 
-  R(0, 0) = c_a * c_b;
-  R(1, 0) = s_a * c_b;
-  R(2, 0) = -s_b;
+  R(0, 0) = cosYaw * cosPitch;
+  R(1, 0) = sinYaw * cosPitch;
+  R(2, 0) = -sinPitch;
 
-  R(0, 1) = c_a * s_b * s_c - s_a * c_c;
-  R(1, 1) = s_a * s_b * s_c + c_a * c_c;
-  R(2, 1) = c_b * s_c;
+  R(0, 1) = cosYaw * sinPitch * sinRoll - sinYaw * cosRoll;
+  R(1, 1) = sinYaw * sinPitch * sinRoll + cosYaw * cosRoll;
+  R(2, 1) = cosPitch * sinRoll;
 
-  R(0, 2) = c_a * s_b * c_c + s_a * s_c;
-  R(1, 2) = s_a * s_b * c_c - c_a * s_c;
-  R(2, 2) = c_b * c_c;
+  R(0, 2) = cosYaw * sinPitch * cosRoll + sinYaw * sinRoll;
+  R(1, 2) = sinYaw * sinPitch * cosRoll - cosYaw * sinRoll;
+  R(2, 2) = cosPitch * cosRoll;
 
   return R;
 }
@@ -294,7 +296,7 @@ template <class Derived1, class Derived2>
 SO3<typename Derived1::Scalar> so3OplusLeft(Eigen::MatrixBase<Derived1> const &rot,
                                             Eigen::MatrixBase<Derived2> const &delta) {
   using S = typename Derived1::Scalar;
-  static_assert(std::is_same<S, typename Derived2::Scalar>::value, "so3OplusLeft needs equal scalar types");
+  static_assert(std::is_same_v<S, typename Derived2::Scalar>, "so3OplusLeft needs equal scalar types");
   CSLIE_ASSERT_DEBUG(csCore::eigenUtils::isSameSizeStaticOrDynamic(rot, SO3<S>()), "rot required to be 3x3");
   return so3Exp(delta) * rot;
 }
@@ -303,7 +305,7 @@ template <class Derived1, class Derived2>
 SO3<typename Derived1::Scalar> so3OplusRight(Eigen::MatrixBase<Derived1> const &rot,
                                              Eigen::MatrixBase<Derived2> const &delta) {
   using S = typename Derived1::Scalar;
-  static_assert(std::is_same<S, typename Derived2::Scalar>::value, "so3OplusRight needs equal scalar types");
+  static_assert(std::is_same_v<S, typename Derived2::Scalar>, "so3OplusRight needs equal scalar types");
   CSLIE_ASSERT_DEBUG(csCore::eigenUtils::isSameSizeStaticOrDynamic(rot, SO3<S>()), "rot required to be 3x3");
   return rot * so3Exp(delta);
 }

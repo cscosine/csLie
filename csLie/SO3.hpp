@@ -62,7 +62,7 @@ template <class S> S rollPitchYawCheckedGimbalTolerance();
 template <GimbalPolicy P = GimbalPolicy::kRollZero, class Derived>
 Eigen::Matrix<typename Derived::Scalar, 3, 1>
 so3ToRollPitchYaw(Eigen::MatrixBase<Derived> const &rot,
-                  typename Derived::Scalar gimbalTolerance = Constants<typename Derived::Scalar>::epsilon);
+                  typename Derived::Scalar gimbalTolerance = Constants<typename Derived::Scalar>::kEpsilon);
 
 /// @brief as so3ToRollPitchYaw, empty when roll and yaw, each alone, are not accurate: cos(pitch) <= gimbalTolerance
 /// (default sqrt(epsilon): half their digits)

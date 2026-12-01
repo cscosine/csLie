@@ -30,7 +30,7 @@ template <class Derived> SO3<typename Derived::Scalar> s2Frame(Eigen::MatrixBase
   using std::hypot;
 
   CSLIE_ASSERT_DEBUG(csCore::eigenUtils::isSameSizeStaticOrDynamic(v, S2<S>()), "v required to be 3x1");
-  CSLIE_ASSERT_PARANOID(abs(v.squaredNorm() - S(1)) < Constants<S>::dummy_precision, "v is not a unit vector");
+  CSLIE_ASSERT_PARANOID(abs(v.squaredNorm() - S(1)) < Constants<S>::kDummyPrecision, "v is not a unit vector");
 
   // [v, b1, b2] with b2 = (a x v) / |a x v| and b1 = b2 x v, a the pivot axis: x while x^2 <= 1/2, else z. Two charts,
   // |a x v| >= 1/sqrt(2) in both: no trigonometry, well conditioned everywhere; the frame jumps at x^2 = 1/2
@@ -56,7 +56,7 @@ template <class Derived> SO3<typename Derived::Scalar> s2Frame(Eigen::MatrixBase
 template <class Derived1, class Derived2>
 S2<typename Derived1::Scalar> s2Oplus(Eigen::MatrixBase<Derived1> const &v, Eigen::MatrixBase<Derived2> const &delta) {
   using S = typename Derived1::Scalar;
-  static_assert(std::is_same<typename Derived1::Scalar, typename Derived2::Scalar>::value,
+  static_assert(std::is_same_v<typename Derived1::Scalar, typename Derived2::Scalar>,
                 "s2Oplus needs equal scalar types");
   CSLIE_ASSERT_DEBUG(csCore::eigenUtils::isSameSizeStaticOrDynamic(delta, S2Tangent<S>()), "delta required to be 2x1");
   return S2<S>(s2Frame(v) * s2Exp(delta.eval()));
@@ -68,7 +68,7 @@ S2Tangent<typename Derived1::Scalar> s2OplusInverse(Eigen::MatrixBase<Derived1> 
   using S = typename Derived1::Scalar;
   using std::atan2;
   using std::hypot;
-  static_assert(std::is_same<typename Derived1::Scalar, typename Derived2::Scalar>::value,
+  static_assert(std::is_same_v<typename Derived1::Scalar, typename Derived2::Scalar>,
                 "s2OplusInverse needs equal scalar types");
   CSLIE_ASSERT_DEBUG(csCore::eigenUtils::isSameSizeStaticOrDynamic(w, S2<S>()), "w required to be 3x1");
 
